@@ -6,69 +6,51 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
     <title>Player</title>
 
     <style>
-        html {
-            overflow: hidden;
-        }
-
+        html,
         body {
             margin: 0;
             padding: 0;
-            height: 100vh;
-            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
         }
 
         iframe {
+            display: block;
             width: 100%;
-            height: 100vh;
+            height: 100%;
+            border: 0;
         }
     </style>
 </head>
 
 <body>
 
-    <div id="ytplayer"></div>
-
     <script>
-        // Load YouTube IFrame Player API asynchronously
-        var tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/player_api";
-
-        var firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
         const urlParams = new URLSearchParams(window.location.search);
         const videoId = urlParams.get("videoId");
 
-        var player;
+        if (videoId) {
+            const iframe = document.createElement('iframe');
 
-        function onYouTubePlayerAPIReady() {
-            player = new YT.Player('ytplayer', {
-                height: '100%',
-                width: '100%',
-                videoId: videoId,
+            const origin = window.location.origin;
 
-                playerVars: {
-                    origin: window.location.origin
-                },
+            iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&playsinline=1&origin=${encodeURIComponent(origin)}`;
 
-                events: {
-                    'onReady': onPlayerReady
-                }
-            });
-        }
+            iframe.width = '100%';
+            iframe.height = '100%';
 
-        function onPlayerReady(e) {
-            const iframe = e.target.getIframe();
-
-            // Set iframe referrer policy
             iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
-            // Play video
-            e.target.playVideo();
+            iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            iframe.allowFullscreen = true;
+
+            document.body.appendChild(iframe);
         }
     </script>
 

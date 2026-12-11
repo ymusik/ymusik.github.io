@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Player</title>
+
     <style>
         html {
             overflow: hidden;
@@ -21,16 +22,18 @@
         }
 
         iframe {
+            width: 100%;
             height: 100vh;
         }
     </style>
 </head>
 
 <body>
+
     <div id="ytplayer"></div>
 
     <script>
-        // Load YouTube IFrame Player API
+        // Load YouTube IFrame Player API asynchronously
         var tag = document.createElement('script');
         tag.src = "https://www.youtube.com/player_api";
 
@@ -59,9 +62,15 @@
         }
 
         function onPlayerReady(e) {
+            const iframe = e.target.getIframe();
+
+            // Set iframe referrer policy
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+            // Play video
             e.target.playVideo();
         }
     </script>
-</body>
 
+</body>
 </html>
